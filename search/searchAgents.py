@@ -40,6 +40,11 @@ from game import Actions
 import util
 import time
 import search
+import sys
+sys.path.insert(1, './Solutions')
+
+
+import BehaviourTree as bt
 
 class GoWestAgent(Agent):
     "An agent that goes West until it can't."
@@ -132,6 +137,38 @@ class SearchAgent(Agent):
             return self.actions[i]
         else:
             return Directions.STOP
+class BehaviourTreeAgent(Agent):
+    def __init__(self, genome=None):
+        self.legal_composit = ["SEQ", "SEL"]
+
+        self.legal_leaf = [
+            "CheckCapsules.n",
+            "aStar.n"
+        ]
+        self.legal_decorator = ["Invert"]
+        self.legal_nodes = self.legal_composit + self.legal_leaf + self.legal_decorator
+        '''
+        self.encode = ["SEL",
+                       ["SEQ", "Valid.North", "Danger.North", "Go.North"],
+                       ["SEQ", "Valid.East", "Danger.East", "Go.East"],
+                       ["SEQ", "Valid.South", "Danger.South", "Go.South"],
+                       ["SEQ", "Valid.West", "Danger.West", "Go.West"],
+                       "Go.Random"]
+        '''
+        # example of code for more complex behavior tree
+
+        self.encode = ["SEL", "CheckCapsules.n","badSearch.n"]
+
+        self.tree = bt.parse_node(self.encode, None)
+
+    def getAction(self, state):
+        state.getFood()
+        action = self.tree(state)
+
+        if action not in state.getLegalPacmanActions():
+            #print "Illegal action!!"
+            action = 'Stop'
+        return action
 
 class PositionSearchProblem(search.SearchProblem):
     """
