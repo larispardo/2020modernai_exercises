@@ -6,7 +6,7 @@ The exercises will be focusing on Pacman's python 3 version by jspacco. Some exe
 
 If you have any questions about this proyect you can send me a mail to luisferlaris@gmail.
 
-Make sure if you fork this repo to *NOT* upload you solutions since this project is used by many profesors to teach and it contains good exercises that students can use to learn. 
+Make sure if you fork this repo to **NOT** make your solutions public since this project is used by many profesors to teach and it contains good exercises that students can use to learn. 
 
 Have fun looking into the exercises and hope you are able to have as much fun as I had making these exercises!
 
