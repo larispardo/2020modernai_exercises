@@ -41,10 +41,10 @@ import util
 import time
 import search
 import sys
-#sys.path.insert(1, './Solutions')
+sys.path.insert(1, './Solutions')
 
 
-import BehaviourTree as bt
+import BehaviourTree_s as bt
 
 class GoWestAgent(Agent):
     "An agent that goes West until it can't."
@@ -60,6 +60,15 @@ class GoWestAgent(Agent):
 # This portion is written for you, but will only work #
 #       after you fill in parts of search.py          #
 #######################################################
+class BreathAgent(Agent):
+    """ Return <direction> as an action. If <direction> is 'Random' return a random legal action
+    """
+
+    def getAction(self, state):
+        problem = PositionSearchProblem(state)
+        pos = search.breadthFirstSearch(problem)
+        print(pos)
+        return pos[0]
 
 class BehaviourTreeAgent(Agent):
     def __init__(self, genome=None):
