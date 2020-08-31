@@ -41,10 +41,10 @@ import util
 import time
 import search
 import sys
-sys.path.insert(1, './Solutions')
+#sys.path.insert(1, './Solutions')
 
 
-import BehaviourTree_s as bt
+import BehaviourTree as bt
 
 class GoWestAgent(Agent):
     "An agent that goes West until it can't."
