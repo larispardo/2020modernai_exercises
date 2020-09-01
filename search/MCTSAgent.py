@@ -8,7 +8,7 @@ from pacman import readCommand
 from pacman import runGames
 from MCTS_utils import Node, play_game
 """
-A minimal implementation of Monte Carlo tree search (MCTS) in Python 2
+A minimal implementation of Monte Carlo tree search (MCTS) in Python 3
 Adapted by Toke Faurby in January 2020, based on previous work by
 Luke Harold Miles, July 2019.
     https://gist.github.com/qpwo/c538c6f73727e254fdc7fab81024f6e1
