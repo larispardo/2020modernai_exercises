@@ -45,7 +45,6 @@ class QLearningAgent(ReinforcementAgent):
         print("ALPHA", self.alpha)
         print("DISCOUNT", self.discount)
         print("EXPLORATION", self.epsilon)
-        "*** YOUR CODE HERE ***"
 
     def getQValue(self, state, action):
         """
@@ -53,7 +52,6 @@ class QLearningAgent(ReinforcementAgent):
           Should return 0.0 if we have never seen a state
           or the Q node value otherwise
         """
-        "*** YOUR CODE HERE ***"
 
         return self.qValues[(state, action)]
 
@@ -65,7 +63,6 @@ class QLearningAgent(ReinforcementAgent):
           there are no legal actions, which is the case at the
           terminal state, you should return a value of 0.0.
         """
-        "*** YOUR CODE HERE ***"
         possibleStateQValues = util.Counter()
         for action in self.getLegalActions(state):
             possibleStateQValues[action] = self.getQValue(state, action)
@@ -77,7 +74,6 @@ class QLearningAgent(ReinforcementAgent):
           are no legal actions, which is the case at the terminal state,
           you should return None.
         """
-        "*** YOUR CODE HERE ***"
         possibleStateQValues = util.Counter()
         possibleActions = self.getLegalActions(state)
         if len(possibleActions) == 0:
@@ -105,7 +101,6 @@ class QLearningAgent(ReinforcementAgent):
         # Pick Action
         legalActions = self.getLegalActions(state)
         action = None
-        "*** YOUR CODE HERE ***"
         if len(legalActions) > 0:
             if util.flipCoin(self.epsilon):
                 action = random.choice(legalActions)
@@ -123,7 +118,6 @@ class QLearningAgent(ReinforcementAgent):
           NOTE: You should never call this function,
           it will be called on your behalf
         """
-        "*** YOUR CODE HERE ***"
         print("State: ", state, " , Action: ", action, " , NextState: ", nextState, " , Reward: ", reward)
         print("QVALUE", self.getQValue(state, action))
         print("VALUE", self.getValue(nextState))
@@ -193,12 +187,13 @@ class ApproximateQAgent(PacmanQAgent):
           Should return Q(state,action) = w * featureVector
           where * is the dotProduct operator
         """
-        "*** YOUR CODE HERE ***"
+
         qValue = 0.0
         features = self.featExtractor.getFeatures(state, action)
         for key in features.keys():
-            qValue += (self.weights[key] * features[key])
-        print(qValue, 'the q value')
+            "*** YOUR CODE HERE ***"
+            # Add the weights and features to the q value
+            util.raiseNotDefined()
         return(qValue)
 
     def update(self, state, action, nextState, reward):
@@ -209,8 +204,11 @@ class ApproximateQAgent(PacmanQAgent):
         features = self.featExtractor.getFeatures(state, action)
         possibleStateQValues = []
         for act in self.getLegalActions(state):
-            possibleStateQValues.append(self.getQValue(state, act))
+            "*** YOUR CODE HERE ***"
+            # Append the q values based on the state and the act.
         for key in features.keys():
+            "*** YOUR brain HERE ***"
+            # Try to understand this formula.
             self.weights[key] += self.alpha * (reward + self.discount * (
                         (1 - self.epsilon) * self.getValue(nextState) + (self.epsilon / len(possibleStateQValues)) * (
                     sum(possibleStateQValues))) - self.getQValue(state, action)) * features[key]
