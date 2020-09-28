@@ -196,12 +196,12 @@ training_begins = None
 should_render = False
 i_episode = 0
 # plays 600 episodes of which 500 are training and 100 are rendered.
-while i_episode < 600:
+while i_episode < 750:
     i_episode += 1
     s = env.reset()
     ep_r = 0
     while True:
-        if i_episode >500:
+        if i_episode >700:
             should_render = True
         if should_render:
             env.render()  # comment out if you don't want to see the render (run faster)
